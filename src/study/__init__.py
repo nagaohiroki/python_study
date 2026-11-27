@@ -23,8 +23,9 @@ def download_youtube_video_from_url(url: str, output_dir: pathlib.Path):
         "retries": 5,
         "fragment_retries": 5,
         "download_archive": str(output_dir / "downloaded.txt"),
-        "cookiefile": "cookies.txt",
-         "extractor_args": {"youtube": {"player_js_variant": ["tv"]}},
+        # "cookiefile": "cookies.txt",
+        "cookiesfrombrowser": ("chrome", "Default"),
+        "extractor_args": {"youtube": {"player_js_variant": ["tv"]}},
     }
     with yt_dlp.YoutubeDL(typing.cast(typing.Any, ydl_opts)) as ydl:  # pyright: ignore[reportAny]
         _ = ydl.download([url])
